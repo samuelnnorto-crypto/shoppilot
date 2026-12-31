@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      ShopPilot · CSV inventory, order holds and safe fulfillment in a fictional
+      outdoor shop.
+    </title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img class="logo" src="mark.svg" alt="" />ShopPilot
+      </div>
+      <div class="row">
+        <b>Northtrail Supply</b><small> / Demo store</small
+        ><button id="reset">Reset</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar">
+        <div>
+          <h1>Inventory desk</h1>
+          <p class="muted">
+            Main warehouse &nbsp; / &nbsp; USD &nbsp; / &nbsp;
+            <span id="state">Sample data</span>
+          </p>
+        </div>
+        <div class="row">
+          <button id="export">↓ Export CSV</button
+          ><button class="primary" id="import">↑ Import stock</button>
+        </div>
+      </div>
+      <div id="stats"></div>
+      <div class="grid">
+        <section class="panel">
+          <div class="bar pad">
+            <h2>Catalog</h2>
+            <input
+              type="search"
+              aria-label="Search by SKU or product"
+              id="find"
+              placeholder="Search name or SKU"
+            />
+          </div>
+          <div id="filters" class="row"></div>
+          <div id="list"></div>
+        </section>
+        <aside class="panel">
+          <div class="bar">
+            <h2>Order queue</h2>
+            <small id="left"></small>
+          </div>
+          <p class="muted">
+            Only ready orders can ship. Earlier rows reserve inventory first.
+          </p>
+          <div id="queue"></div>
+          <button id="undo">↶ Undo last change</button>
+          <p id="last"></p>
+        </aside>
+      </div>
+      <dialog>
+        <div class="bar">
+          <h2 id="title"></h2>
+          <button id="close">Close</button>
+        </div>
+        <form id="edit">
+          <div id="fields"></div>
+          <p id="error" role="alert"></p>
+          <button class="primary" id="apply">Apply changes</button>
+        </form>
+      </dialog>
+      <footer class="bar">
+        <span>Local portfolio demo · No uploads to a server</span
+        ><a href="https://github.com/samuelnnorto-crypto/shoppilot"
+          >Source &amp; guide / 中文说明 ↗</a
+        >
+      </footer>
+    </main>
+    <div role="status" id="notice"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
